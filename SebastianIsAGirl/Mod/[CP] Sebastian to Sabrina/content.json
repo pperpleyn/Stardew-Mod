@@ -1,0 +1,108 @@
+{
+
+    "Format": "2.9.0",
+
+    "DynamicTokens": [
+
+        {
+            "Name": "SabrinaAttire",
+            "Value": "Sebastian_{{Season}}",
+            "When": {
+                "Season": "spring, summer, fall"
+            }
+        },
+        {
+            "Name": "SabrinaAttire",
+            "Value": "Sebastian_winter_outdoor",
+            "When": {
+                "Season": "winter",
+                "IsOutdoors": "true"
+            }
+        },
+        {
+            "Name": "SabrinaAttire",
+            "Value": "Sebastian_winter_indoor",
+            "When": {
+                "Season": "winter",
+                "IsOutdoors": "false"
+            }
+        },
+
+        // Target File
+        {
+            "Name": "TargetSebastianFile",
+            "Value": "Sebastian",
+            "When": {
+                "Season": "spring, summer, fall"
+            }
+        },
+{
+            "Name": "TargetSebastianFile",
+            "Value": "Sebastian_Winter",
+            "When": {
+                "Season": "winter"
+            }
+        }
+
+    ],
+
+    "Changes": [
+        
+        {
+            "LogName": "Sebastian Name Patch: Sebastian to Sabrina",
+            "Action": "EditData",
+            "Target": "Strings/NPCNames",
+            "Entries": {
+                "Sebastian": "Sabrina"
+            }
+        },
+        {
+            "LogName": "Sebastian Gender & Info Patch",
+            "Action": "EditData",
+            "Target": "Data/Characters",
+            "TargetField": [ "Sebastian" ],
+            "Entries": {
+                "Gender": "Female",
+                "DisplayName": "Sabrina"
+            }
+        },
+        {
+            "LogName": "SebastianPortrait Display Name Patch",
+            "Action": "EditData",
+            "Target": "Data/Furniture",
+            "Entries": {
+                "SebastianPortrait":"SebastianPortrait/painting/2 2/2 2/1/999/-1/Sabrina Portrait/253/TileSheets\\junimo_furniture/true"
+            }
+        },
+
+        {
+            "LogName": "Sabrina Portrait Patch",
+            "Action": "Include",
+            "FromFile": "codes/portrait.json"
+        },
+        
+        {
+            "LogName": "Sabrina Sprite Patch",
+            "Action": "Include",
+            "FromFile": "codes/sprite.json"
+        },
+        
+        {
+            "LogName": "Sabrina Texture Patch",
+            "Action": "Include",
+            "FromFile": "codes/texture.json"
+        },
+        
+        {
+            "LogName": "Sabrina Dialogues Patch",
+            "Action": "Include",
+            "FromFile": "codes/dialogues.json"
+        },
+        
+        {
+            "LogName": "Sabrina Events Patch",
+            "Action": "Include",
+            "FromFile": "codes/events.json"
+        }
+    ]
+}
